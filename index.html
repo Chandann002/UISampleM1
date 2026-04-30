@@ -1,0 +1,1388 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --teal: #0BBFA8;
+    --teal-dark: #089B8A;
+    --teal-light: #E0F8F5;
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E42;
+    --navy-light: #253548;
+    --gold: #F5A623;
+    --gold-light: #FEF3DC;
+    --red: #E24B4A;
+    --red-light: #FFEFEF;
+    --green: #22C55E;
+    --green-light: #EDFFF5;
+    --purple: #7C5CBF;
+    --purple-light: #F0EBFF;
+    --text-primary: var(--color-text-primary);
+    --text-secondary: var(--color-text-secondary);
+    --surface: var(--color-background-primary);
+    --surface-2: var(--color-background-secondary);
+    --border: var(--color-border-tertiary);
+    --border-strong: var(--color-border-secondary);
+    --r-sm: 8px;
+    --r-md: 12px;
+    --r-lg: 16px;
+  }
+  body { font-family: var(--font-sans); background: transparent; color: var(--text-primary); }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 200px; flex-shrink: 0;
+    background: var(--navy);
+    border-radius: var(--r-lg);
+    padding: 16px 0;
+    display: flex; flex-direction: column;
+    min-height: 540px;
+  }
+  .sidebar-logo {
+    padding: 0 16px 16px;
+    font-size: 15px; font-weight: 500;
+    color: #fff; letter-spacing: -0.3px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .logo-mark {
+    width: 22px; height: 22px; border-radius: 6px;
+    background: linear-gradient(135deg, var(--teal), #05E5C8);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 500; color: #fff;
+  }
+  .sidebar-section { padding: 0 8px; margin-bottom: 8px; }
+  .sidebar-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.8px;
+    color: rgba(255,255,255,0.35); text-transform: uppercase;
+    padding: 0 8px 4px;
+  }
+  .nav-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px; border-radius: var(--r-sm);
+    font-size: 13px; color: rgba(255,255,255,0.6);
+    cursor: pointer; transition: all 0.15s; margin-bottom: 1px;
+    border: none; background: transparent; width: 100%; text-align: left;
+  }
+  .nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); }
+  .nav-item.active { background: rgba(11,191,168,0.18); color: #fff; }
+  .nav-item.active .nav-icon { color: var(--teal); }
+  .nav-icon { font-size: 14px; width: 18px; text-align: center; opacity: 0.8; }
+  .nav-badge {
+    margin-left: auto; background: var(--red);
+    color: #fff; font-size: 9px; font-weight: 500;
+    padding: 1px 5px; border-radius: 10px;
+  }
+  .health-card {
+    margin: auto 8px 0;
+    background: rgba(255,255,255,0.06);
+    border-radius: var(--r-md); padding: 12px;
+    border: 0.5px solid rgba(255,255,255,0.1);
+  }
+  .health-score-big { font-size: 28px; font-weight: 500; color: var(--teal); line-height: 1; }
+  .health-bar { height: 3px; background: rgba(255,255,255,0.12); border-radius: 2px; margin: 8px 0 4px; }
+  .health-fill { height: 3px; background: var(--teal); border-radius: 2px; width: 78%; }
+
+  /* MAIN */
+  .main-area { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+
+  /* TOP BAR */
+  .topbar {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px;
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    border: 0.5px solid var(--border);
+  }
+  .topbar-search {
+    flex: 1; display: flex; align-items: center; gap: 8px;
+    background: var(--surface-2); border: 0.5px solid var(--border);
+    border-radius: var(--r-sm); padding: 6px 12px;
+    font-size: 13px; color: var(--text-secondary);
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: var(--r-sm);
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    border: none; transition: all 0.15s;
+  }
+  .btn-primary {
+    background: var(--teal); color: #fff;
+  }
+  .btn-primary:hover { background: var(--teal-dark); }
+  .btn-ghost {
+    background: transparent; color: var(--text-secondary);
+    border: 0.5px solid var(--border-strong);
+  }
+  .btn-ghost:hover { background: var(--surface-2); }
+  .avatar { width: 30px; height: 30px; border-radius: 50%; background: var(--navy-mid); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; color: #fff; }
+
+  /* PAGE HEADER */
+  .page-header { display: flex; align-items: flex-start; justify-content: space-between; }
+  .page-title { font-size: 22px; font-weight: 500; color: var(--text-primary); }
+  .page-sub { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+
+  /* METRICS ROW */
+  .metrics-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 10px; }
+  .metric-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg); padding: 16px;
+  }
+  .metric-card.hero { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); border-color: rgba(11,191,168,0.25); }
+  .metric-label { font-size: 10px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 8px; }
+  .metric-card.hero .metric-label { color: rgba(255,255,255,0.5); }
+  .metric-value { font-size: 24px; font-weight: 500; color: var(--text-primary); }
+  .metric-card.hero .metric-value { font-size: 28px; color: var(--teal); }
+  .metric-delta {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 11px; font-weight: 500; margin-top: 4px;
+  }
+  .delta-up { color: var(--green); }
+  .delta-down { color: var(--red); }
+  .metric-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .metric-card.hero .metric-sub { color: rgba(255,255,255,0.45); }
+
+  /* AI INSIGHT BANNER */
+  .ai-insight {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: var(--r-md); padding: 12px 16px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .insight-icon { width: 28px; height: 28px; border-radius: 8px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; }
+  .insight-text { flex: 1; font-size: 13px; }
+  .insight-text strong { font-weight: 500; }
+  .insight-text .amount { color: var(--teal); font-weight: 500; }
+  .insight-actions { display: flex; gap: 8px; flex-shrink: 0; }
+  .link-btn { font-size: 12px; font-weight: 500; color: var(--teal); cursor: pointer; text-decoration: none; background: none; border: none; padding: 0; }
+
+  /* GOVERNANCE BLOCK */
+  .governance {
+    background: var(--navy);
+    border-radius: var(--r-lg); padding: 16px;
+    border: 0.5px solid rgba(255,255,255,0.08);
+  }
+  .gov-header {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;
+  }
+  .gov-title { font-size: 13px; font-weight: 500; color: #fff; display: flex; align-items: center; gap: 8px; }
+  .gov-count { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.6); font-size: 11px; padding: 1px 7px; border-radius: 10px; }
+  .gov-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gov-card {
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.1);
+    border-radius: var(--r-md); padding: 12px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .gov-card:hover { background: rgba(255,255,255,0.08); }
+  .gov-card.selected { border-color: var(--teal); background: rgba(11,191,168,0.08); }
+  .gov-status { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; margin-bottom: 8px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .dot-green { background: var(--green); }
+  .dot-gold { background: var(--gold); }
+  .gov-stats { display: flex; gap: 12px; flex-wrap: wrap; }
+  .gov-stat { font-size: 11px; color: rgba(255,255,255,0.5); }
+  .gov-stat span { color: rgba(255,255,255,0.85); font-weight: 500; }
+  .gov-opp { font-size: 11px; color: var(--gold); font-weight: 500; margin-left: auto; }
+  .health-badge {
+    background: rgba(11,191,168,0.15); color: var(--teal);
+    font-size: 11px; font-weight: 500; padding: 3px 10px;
+    border-radius: 10px; border: 0.5px solid rgba(11,191,168,0.3);
+  }
+
+  /* COLLECTIONS TABLE */
+  .table-wrap {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg); overflow: hidden;
+  }
+  .table-toolbar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .table-search {
+    flex: 1; background: var(--surface-2);
+    border: 0.5px solid var(--border); border-radius: var(--r-sm);
+    padding: 5px 10px; font-size: 12px; color: var(--text-secondary);
+  }
+  .time-pill {
+    display: flex; background: var(--surface-2);
+    border: 0.5px solid var(--border); border-radius: var(--r-sm); overflow: hidden;
+  }
+  .time-btn { padding: 5px 10px; font-size: 11px; cursor: pointer; color: var(--text-secondary); background: none; border: none; }
+  .time-btn.active { background: var(--teal); color: #fff; }
+  .filter-btn {
+    padding: 5px 10px; font-size: 11px; color: var(--text-secondary);
+    background: var(--surface-2); border: 0.5px solid var(--border);
+    border-radius: var(--r-sm); cursor: pointer;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    font-size: 10px; font-weight: 500; letter-spacing: 0.5px;
+    text-transform: uppercase; color: var(--text-secondary);
+    padding: 10px 14px; text-align: left;
+    border-bottom: 0.5px solid var(--border);
+    background: var(--surface-2);
+  }
+  td { padding: 12px 14px; border-bottom: 0.5px solid var(--border); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--surface-2); }
+  .collection-name { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .collection-meta { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .col-thumb {
+    width: 32px; height: 32px; border-radius: var(--r-sm);
+    object-fit: cover; background: var(--surface-2);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 16px;
+    border: 0.5px solid var(--border); flex-shrink: 0;
+  }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 500;
+  }
+  .status-drift { background: #FEF3DC; color: #92600A; }
+  .status-sync { background: var(--green-light); color: #166534; }
+  .status-unopt { background: #FEF3DC; color: #92600A; }
+  .strategy-tag { font-size: 11px; color: var(--text-secondary); }
+  .strategy-tag strong { font-weight: 500; color: var(--text-primary); }
+  .score-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .score-num { font-size: 16px; font-weight: 500; min-width: 26px; }
+  .score-bar { width: 36px; height: 3px; background: var(--border); border-radius: 2px; }
+  .score-fill { height: 3px; border-radius: 2px; }
+  .score-high .score-fill { background: var(--green); }
+  .score-mid .score-fill { background: var(--gold); }
+  .score-low .score-fill { background: var(--red); }
+  .revenue-impact { font-size: 11px; font-weight: 500; }
+  .rev-up { color: var(--green); }
+  .rev-opp { color: var(--gold); }
+  .action-row { display: flex; align-items: center; gap: 6px; }
+
+  /* MINI SPARKLINE */
+  .sparkline { width: 60px; height: 24px; }
+
+  /* WORKBENCH PANEL */
+  .workbench-layout { display: grid; grid-template-columns: 240px 1fr 280px; gap: 10px; min-height: 480px; }
+  .panel {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg); overflow: hidden;
+  }
+  .panel-header {
+    padding: 12px 14px; border-bottom: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    background: var(--surface-2);
+  }
+  .panel-title { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+  .panel-sub { font-size: 10px; color: var(--text-secondary); margin-top: 1px; }
+  .rule-item {
+    padding: 10px 14px; border-bottom: 0.5px solid var(--border);
+    cursor: pointer; transition: background 0.1s;
+  }
+  .rule-item:hover { background: var(--surface-2); }
+  .rule-item:last-child { border-bottom: none; }
+  .rule-name { font-size: 12px; font-weight: 500; }
+  .rule-meta { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+  .weight-bar { height: 2px; background: var(--border); border-radius: 1px; margin-top: 6px; }
+  .weight-fill { height: 2px; border-radius: 1px; background: var(--teal); }
+  .tag-pill {
+    display: inline-flex; align-items: center; gap: 3px;
+    padding: 2px 7px; border-radius: 5px; font-size: 10px; font-weight: 500;
+  }
+  .tag-boost { background: var(--green-light); color: #166534; }
+  .tag-suppress { background: var(--red-light); color: #991B1B; }
+  .tag-ai { background: var(--purple-light); color: #5B21B6; }
+
+  /* PRODUCT LIST */
+  .product-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 14px; border-bottom: 0.5px solid var(--border);
+    cursor: pointer; transition: background 0.1s;
+    font-size: 12px;
+  }
+  .product-row:hover { background: var(--surface-2); }
+  .product-row:last-child { border-bottom: none; }
+  .rank-num { font-size: 11px; font-weight: 500; color: var(--text-secondary); min-width: 22px; }
+  .rank-change {
+    font-size: 10px; font-weight: 500; min-width: 28px;
+    padding: 1px 4px; border-radius: 4px; text-align: center;
+  }
+  .rank-up { background: var(--green-light); color: #166534; }
+  .rank-down { background: var(--red-light); color: #991B1B; }
+  .rank-same { background: var(--surface-2); color: var(--text-secondary); }
+  .prod-thumb {
+    width: 28px; height: 28px; border-radius: 6px;
+    background: var(--surface-2); border: 0.5px solid var(--border);
+    display: flex; align-items: center; justify-content: center; font-size: 14px;
+    flex-shrink: 0;
+  }
+  .prod-name { font-weight: 500; flex: 1; }
+  .prod-price { color: var(--text-secondary); }
+
+  /* LOGIC INSPECTOR */
+  .logic-flow {
+    padding: 14px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .logic-block {
+    background: var(--surface-2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-sm); padding: 8px 12px;
+    font-size: 11px;
+  }
+  .logic-condition { display: flex; align-items: center; gap: 6px; }
+  .logic-arrow { color: var(--text-secondary); font-size: 10px; margin: 0 4px; }
+  .logic-op {
+    font-size: 9px; font-weight: 500; letter-spacing: 0.5px;
+    background: var(--teal-light); color: var(--teal-dark);
+    padding: 1px 5px; border-radius: 4px;
+  }
+  .logic-val { font-weight: 500; color: var(--text-primary); }
+  .logic-result-good { background: var(--green-light); border-color: #BBF7D0; }
+  .logic-result-bad { background: var(--red-light); border-color: #FECACA; }
+
+  /* IMPACT PREVIEW */
+  .impact-section { padding: 14px; }
+  .impact-title { font-size: 11px; font-weight: 500; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
+  .impact-stat { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 0.5px solid var(--border); font-size: 12px; }
+  .impact-stat:last-child { border-bottom: none; }
+  .impact-label { color: var(--text-secondary); }
+  .impact-val { font-weight: 500; }
+  .impact-val.pos { color: var(--green); }
+  .impact-val.neg { color: var(--red); }
+  .confidence-bar { height: 4px; background: var(--border); border-radius: 2px; margin-top: 6px; }
+  .conf-fill { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--teal), var(--green)); width: 91%; }
+
+  /* TABS */
+  .tabs { display: flex; border-bottom: 0.5px solid var(--border); }
+  .tab {
+    padding: 10px 14px; font-size: 12px; cursor: pointer;
+    color: var(--text-secondary); border-bottom: 2px solid transparent;
+    margin-bottom: -0.5px; transition: all 0.15s; background: none; border: none;
+    border-bottom: 2px solid transparent;
+  }
+  .tab.active { color: var(--teal); border-bottom-color: var(--teal); font-weight: 500; }
+  .tab:hover:not(.active) { color: var(--text-primary); }
+
+  /* PAGE SECTIONS */
+  .section { display: flex; flex-direction: column; gap: 10px; }
+  .section-hidden { display: none; }
+  .active-section { display: flex; flex-direction: column; gap: 10px; }
+
+  /* STRATEGY STACK */
+  .stack-item {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg); overflow: hidden;
+  }
+  .stack-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px; cursor: pointer; transition: background 0.1s;
+  }
+  .stack-header:hover { background: var(--surface-2); }
+  .stack-num {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 500; flex-shrink: 0;
+  }
+  .stack-body { padding: 14px 16px; border-top: 0.5px solid var(--border); display: flex; gap: 10px; }
+  .stack-pills { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  .stack-pill {
+    padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 500;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .pill-green { background: var(--green-light); color: #166534; }
+  .pill-red { background: var(--red-light); color: #991B1B; }
+  .pill-blue { background: #EFF6FF; color: #1D4ED8; }
+  .stack-flow { flex: 1; display: flex; gap: 8px; align-items: center; }
+  .flow-num { font-size: 20px; font-weight: 500; }
+  .flow-arrow { color: var(--text-secondary); font-size: 14px; }
+  .flow-label { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* BEFORE/AFTER */
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .ba-side {
+    background: var(--surface-2);
+    border: 0.5px solid var(--border);
+    border-radius: var(--r-lg); padding: 14px;
+  }
+  .ba-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); margin-bottom: 10px; }
+  .ba-product {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px; background: var(--surface);
+    border: 0.5px solid var(--border); border-radius: var(--r-sm);
+    margin-bottom: 6px; font-size: 12px;
+  }
+  .ba-rank { font-size: 10px; font-weight: 500; color: var(--text-secondary); min-width: 18px; }
+  .ba-issue { font-size: 10px; color: var(--gold); margin-top: 2px; }
+  .ba-good { font-size: 10px; color: var(--green); margin-top: 2px; }
+
+  /* SCHEDULE */
+  .schedule-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 16px; border-bottom: 0.5px solid var(--border);
+    font-size: 12px;
+  }
+  .schedule-item:last-child { border-bottom: none; }
+  .cal-date { width: 36px; height: 36px; border-radius: var(--r-sm); background: var(--teal-light); display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; }
+  .cal-day { font-size: 14px; font-weight: 500; color: var(--teal-dark); line-height: 1; }
+  .cal-mon { font-size: 8px; color: var(--teal); text-transform: uppercase; letter-spacing: 0.5px; }
+  .sch-name { font-weight: 500; flex: 1; }
+  .sch-collections { color: var(--text-secondary); }
+
+  /* MAIN PAGES NAV */
+  .page-nav {
+    display: flex; background: var(--surface-2); border: 0.5px solid var(--border);
+    border-radius: var(--r-lg); padding: 4px; gap: 2px; flex-wrap: wrap;
+  }
+  .page-btn {
+    padding: 6px 14px; border-radius: var(--r-sm);
+    font-size: 12px; font-weight: 500; cursor: pointer;
+    border: none; background: none; color: var(--text-secondary);
+    transition: all 0.15s; white-space: nowrap;
+  }
+  .page-btn.active { background: var(--surface); color: var(--text-primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+  .page-btn:hover:not(.active) { color: var(--text-primary); }
+</style>
+
+<h2 class="sr-only">Merca — AI-powered merchandising intelligence platform UI system</h2>
+
+<div style="display:flex;gap:10px;min-height:640px;padding:12px;">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">M</div>
+      Merca
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Workspace</div>
+      <button class="nav-item active" onclick="switchNav('collections',this)">
+        <span class="nav-icon">▦</span> Collections
+      </button>
+      <button class="nav-item" onclick="switchNav('workbench',this)">
+        <span class="nav-icon">⚡</span> Workbench
+        <span class="nav-badge">3</span>
+      </button>
+      <button class="nav-item" onclick="switchNav('schedule',this)">
+        <span class="nav-icon">📅</span> Schedule
+      </button>
+      <button class="nav-item" onclick="switchNav('analytics',this)">
+        <span class="nav-icon">📈</span> Analytics
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-label">Store</div>
+      <button class="nav-item" style="font-size:13px">
+        <span class="nav-icon">🔌</span> Integrations
+      </button>
+      <button class="nav-item" style="font-size:13px">
+        <span class="nav-icon">⚙</span> Settings
+      </button>
+    </div>
+    <div class="health-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <div style="font-size:10px;font-weight:500;letter-spacing:0.5px;text-transform:uppercase;color:rgba(255,255,255,0.4)">Store Health</div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.35)">+5 this week</div>
+      </div>
+      <div style="display:flex;align-items:baseline;gap:4px;">
+        <div class="health-score-big">78</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.35)">/100</div>
+      </div>
+      <div class="health-bar"><div class="health-fill"></div></div>
+      <div style="font-size:10px;color:rgba(255,255,255,0.4)">12 pts to Elite tier</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-area">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+      <div class="topbar-search">🔍 &nbsp;Search collections, products, rules…</div>
+      <button class="btn btn-primary" style="font-size:12px;">⚡ AI Workbench</button>
+      <button class="btn btn-ghost" style="font-size:12px;">🔔</button>
+      <div class="avatar">T</div>
+    </div>
+
+    <!-- PAGE NAV -->
+    <div class="page-nav">
+      <button class="page-btn active" onclick="switchPage('dashboard',this)">Dashboard</button>
+      <button class="page-btn" onclick="switchPage('command-center',this)">Command Center</button>
+      <button class="page-btn" onclick="switchPage('collection-detail',this)">Collection Detail</button>
+      <button class="page-btn" onclick="switchPage('workbench-main',this)">Workbench</button>
+      <button class="page-btn" onclick="switchPage('before-after',this)">Before / After</button>
+      <button class="page-btn" onclick="switchPage('scheduler',this)">Scheduler</button>
+    </div>
+
+    <!-- ====== PAGE: DASHBOARD ====== -->
+    <div id="page-dashboard" class="active-section">
+
+      <div class="page-header">
+        <div>
+          <div class="page-title">Good morning, Lakshya ✦</div>
+          <div class="page-sub">Your store generated <strong style="color:var(--teal)">$12,450</strong> in recovered revenue this month.</div>
+        </div>
+        <button class="btn btn-primary">Open Workbench →</button>
+      </div>
+
+      <!-- Metrics -->
+      <div class="metrics-row">
+        <div class="metric-card hero">
+          <div class="metric-label">Value Created · This Month</div>
+          <div class="metric-value">$12,450</div>
+          <div class="metric-delta delta-up">↑ +18% vs last month</div>
+          <div class="metric-sub">Across 4 governed collections</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Collections</div>
+          <div class="metric-value">6</div>
+          <div class="metric-delta delta-up">↑ +2 this month</div>
+          <div class="metric-sub">Total governed</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Products Repositioned</div>
+          <div class="metric-value">87</div>
+          <div class="metric-delta delta-up">Last 7 days</div>
+          <div class="metric-sub">12 blockers removed</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Avg Revenue Impact</div>
+          <div class="metric-value">85</div>
+          <div class="metric-delta delta-up">↑ +12 pts vs last week</div>
+          <div class="metric-sub">Score out of 100</div>
+        </div>
+      </div>
+
+      <!-- AI Insights -->
+      <div class="ai-insight">
+        <div class="insight-icon">✦</div>
+        <div class="insight-text">
+          <strong>Winter Essentials</strong> has drifted — 87 products repositioned in 7 days. Applying a Seasonal Boost could recover <span class="amount">+$2,400/mo</span> in estimated revenue.
+        </div>
+        <div class="insight-actions">
+          <button class="btn btn-primary" style="font-size:11px" onclick="switchPage('workbench-main',document.querySelector('[onclick*=workbench-main]'))">Apply Fix →</button>
+          <button class="btn btn-ghost" style="font-size:11px">Share</button>
+        </div>
+      </div>
+
+      <div class="ai-insight" style="border-left-color:var(--gold);">
+        <div class="insight-icon" style="background:var(--gold-light)">⚠</div>
+        <div class="insight-text">
+          <strong>Accessories</strong> and <strong>Clearance</strong> have 10 unresolved issues — switching to AI Optimized unlocks <span class="amount">+$2,360/month</span>.
+        </div>
+        <div class="insight-actions">
+          <button class="btn btn-primary" style="font-size:11px" onclick="switchPage('command-center',document.querySelector('[onclick*=command-center]'))">View Collections →</button>
+        </div>
+      </div>
+
+      <!-- Governance status -->
+      <div class="governance">
+        <div class="gov-header">
+          <div class="gov-title">
+            Collection Governance <span class="gov-count">6 total</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span class="health-badge">Store Health 78</span>
+            <span style="font-size:10px;background:rgba(11,191,168,0.15);color:var(--teal);padding:3px 8px;border-radius:10px;border:0.5px solid rgba(11,191,168,0.25);">✦ AI Active</span>
+          </div>
+        </div>
+        <div class="gov-grid">
+          <div class="gov-card selected">
+            <div class="gov-status">
+              <div class="dot dot-green"></div>
+              <span style="color:#fff;font-size:13px;font-weight:500;">Merca-governed</span>
+              <span class="gov-count">4</span>
+            </div>
+            <div class="gov-stats">
+              <div class="gov-stat">7D <span>87 repositioned</span></div>
+              <div class="gov-stat"><span>12</span> blockers removed</div>
+              <div class="gov-stat"><span>14</span> rules active</div>
+            </div>
+          </div>
+          <div class="gov-card" onclick="switchPage('command-center',document.querySelector('[onclick*=command-center]'))">
+            <div class="gov-status">
+              <div class="dot dot-gold"></div>
+              <span style="color:#fff;font-size:13px;font-weight:500;">Native Shopify sort</span>
+              <span class="gov-count">2</span>
+              <span class="gov-opp">+$2,360/mo opportunity</span>
+            </div>
+            <div class="gov-stats">
+              <div class="gov-stat"><span>7</span> size issues</div>
+              <div class="gov-stat"><span>3</span> cluster violations</div>
+              <div class="gov-stat"><span>18d</span> no changes</div>
+            </div>
+            <button class="btn btn-primary" style="margin-top:10px;font-size:11px;width:100%;justify-content:center;">Preview AI Sort →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ====== PAGE: COMMAND CENTER ====== -->
+    <div id="page-command-center" class="section-hidden">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Collections</div>
+          <div class="page-sub">Governed product visibility across every storefront collection.</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost">↓ Export</button>
+          <button class="btn btn-primary">+ New Collection</button>
+        </div>
+      </div>
+
+      <div class="ai-insight">
+        <div class="insight-icon">✦</div>
+        <div class="insight-text">
+          Showing <strong>Not Optimized Yet (2 collections)</strong> — switching unlocks <span class="amount">+$2,360/month</span> in total opportunity.
+        </div>
+        <div class="insight-actions">
+          <button class="btn btn-primary" style="font-size:11px">Optimize All →</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <div class="table-toolbar">
+          <div class="table-search">🔍 &nbsp;Search collections, handle, ID…</div>
+          <div class="time-pill">
+            <button class="time-btn">3d</button>
+            <button class="time-btn active">7d</button>
+            <button class="time-btn">30d</button>
+          </div>
+          <button class="filter-btn">All Types ▾</button>
+          <button class="filter-btn">All Insights ▾</button>
+          <button class="filter-btn">⇅ Drift Severity ▾</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:30px"></th>
+              <th>Collection</th>
+              <th>Status</th>
+              <th>Strategy Stack</th>
+              <th>Metrics (7d)</th>
+              <th>Health</th>
+              <th>Opportunity</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr onclick="switchPage('collection-detail',document.querySelector('[onclick*=collection-detail]'))" style="cursor:pointer">
+              <td><input type="checkbox" style="accent-color:var(--teal)"></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="col-thumb">🧥</div>
+                  <div>
+                    <div class="collection-name">Winter Essentials</div>
+                    <div class="collection-meta">142 products · 4 rules · <span style="color:var(--teal);font-size:10px;">Smart</span></div>
+                    <div style="margin-top:4px;display:flex;gap:4px;">
+                      <span style="background:var(--gold-light);color:#92600A;font-size:9px;padding:1px 6px;border-radius:4px;">⚠ 3 low stock items boosted</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="status-pill status-drift">● Drift</span></td>
+              <td>
+                <div class="strategy-tag">Ranking: <strong>Merca Recommendation</strong></div>
+                <div class="strategy-tag">Boost: <strong>Seasonal (Winter 2026)</strong></div>
+                <div class="strategy-tag">Display: <strong>Category Diversity</strong></div>
+              </td>
+              <td>
+                <div style="font-size:13px;font-weight:500;">12,450</div>
+                <div style="font-size:11px;color:var(--green)">+12% sessions</div>
+                <div style="font-size:11px;color:var(--red)">-4.12% bounce</div>
+              </td>
+              <td>
+                <div class="score-bar-wrap score-high">
+                  <div class="score-num">87</div>
+                  <div><div class="score-bar"><div class="score-fill" style="width:87%"></div></div>
+                  <div style="font-size:10px;color:var(--green);margin-top:2px;">↑ Growth signal</div></div>
+                </div>
+              </td>
+              <td><div style="font-size:12px;font-weight:500;color:var(--green)">+$1,200/mo</div><div style="font-size:10px;color:var(--text-secondary)">Realized</div></td>
+              <td><button class="btn btn-primary" style="font-size:11px" onclick="switchPage('workbench-main',document.querySelector('[onclick*=workbench-main]'))">Open Workbench</button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--teal)"></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="col-thumb">⭐</div>
+                  <div>
+                    <div class="collection-name">Best Sellers</div>
+                    <div class="collection-meta">89 products · 2 rules · <span style="color:#7C5CBF;font-size:10px;">Custom</span></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="status-pill status-sync">● In-Sync</span></td>
+              <td>
+                <div class="strategy-tag">Ranking: <strong>Merca Recommendation</strong></div>
+                <div class="strategy-tag">Boost: <strong>None</strong></div>
+                <div class="strategy-tag">Display: <strong>Revenue Optimized</strong></div>
+              </td>
+              <td>
+                <div style="font-size:13px;font-weight:500;">24,680</div>
+                <div style="font-size:11px;color:var(--green)">+8% sessions</div>
+                <div style="font-size:11px;color:var(--red)">-3.48% bounce</div>
+              </td>
+              <td>
+                <div class="score-bar-wrap score-high">
+                  <div class="score-num">92</div>
+                  <div><div class="score-bar"><div class="score-fill" style="width:92%"></div></div>
+                  <div style="font-size:10px;color:var(--text-secondary);margin-top:2px;">Stable</div></div>
+                </div>
+              </td>
+              <td><div style="font-size:12px;font-weight:500;color:var(--green)">+$3,100/mo</div></td>
+              <td><button class="btn btn-ghost" style="font-size:11px">Open Workbench</button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--teal)"></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="col-thumb">☀</div>
+                  <div>
+                    <div class="collection-name">Summer Collection</div>
+                    <div class="collection-meta">204 products · 6 rules · <span style="color:var(--teal);font-size:10px;">Smart</span></div>
+                    <div style="margin-top:4px;display:flex;gap:4px;">
+                      <span style="background:var(--red-light);color:#991B1B;font-size:9px;padding:1px 6px;border-radius:4px;">⚠ 2 clustering violations</span>
+                    </div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="status-pill status-drift">● Drift</span></td>
+              <td>
+                <div class="strategy-tag">Ranking: <strong>Merca Recommendation</strong></div>
+                <div class="strategy-tag">Boost: <strong>Flash Sale</strong></div>
+                <div class="strategy-tag">Display: <strong>Margin Optimized</strong></div>
+              </td>
+              <td>
+                <div style="font-size:13px;font-weight:500;">9,320</div>
+                <div style="font-size:11px;color:var(--red)">-3% sessions</div>
+                <div style="font-size:11px;color:var(--red)">+8.2% bounce</div>
+              </td>
+              <td>
+                <div class="score-bar-wrap score-mid">
+                  <div class="score-num" style="color:var(--gold)">64</div>
+                  <div><div class="score-bar"><div class="score-fill" style="width:64%;background:var(--gold)"></div></div>
+                  <div style="font-size:10px;color:var(--gold);margin-top:2px;">⚠ Needs review</div></div>
+                </div>
+              </td>
+              <td><div style="font-size:12px;font-weight:500;color:var(--gold)">+$640/mo</div><div style="font-size:10px;color:var(--text-secondary)">Opportunity</div></td>
+              <td><button class="btn btn-primary" style="font-size:11px">Open Workbench</button></td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" style="accent-color:var(--teal)"></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="col-thumb" style="background:var(--red-light)">🛍</div>
+                  <div>
+                    <div class="collection-name">Accessories</div>
+                    <div class="collection-meta">118 products · <span style="color:var(--gold);font-size:10px;font-weight:500;">Not Optimized</span></div>
+                  </div>
+                </div>
+              </td>
+              <td><span class="status-pill status-unopt">● Not Optimized</span></td>
+              <td>
+                <div class="strategy-tag">Ranking: <strong>Native Shopify</strong></div>
+                <div class="strategy-tag">Boost: <strong>—</strong></div>
+              </td>
+              <td>
+                <div style="font-size:13px;font-weight:500;">—</div>
+                <div style="font-size:11px;color:var(--text-secondary)">18d no changes</div>
+              </td>
+              <td>
+                <div class="score-bar-wrap score-low">
+                  <div class="score-num" style="color:var(--red)">—</div>
+                </div>
+              </td>
+              <td><div style="font-size:13px;font-weight:500;color:var(--gold)">+$1,800/mo</div><div style="font-size:10px;color:var(--gold)">↑ Opportunity</div></td>
+              <td><button class="btn btn-primary" style="font-size:11px;background:var(--gold)">✦ Optimize →</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ====== PAGE: COLLECTION DETAIL ====== -->
+    <div id="page-collection-detail" class="section-hidden">
+      <div style="font-size:12px;color:var(--text-secondary);margin-bottom:4px;">
+        <span style="cursor:pointer;color:var(--teal)" onclick="switchPage('command-center',document.querySelector('[onclick*=command-center]'))">Collections</span> › Winter Essentials
+        <span style="background:var(--green-light);color:#166534;font-size:10px;padding:1px 7px;border-radius:6px;margin-left:8px;">● Has Collections</span>
+      </div>
+      <div class="page-header">
+        <div>
+          <div class="page-title">Winter Essentials</div>
+          <div class="page-sub">142 products · Ranking: <strong>Merca Recommendation</strong> · Boost: <strong>Seasonal (Winter 2026)</strong> · Display: <strong>Category Diversity Mix</strong></div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <span style="font-size:11px;color:var(--green);font-weight:500;">● In sync</span>
+          <span style="font-size:11px;color:var(--text-secondary)">Last run 2h ago</span>
+          <button class="btn btn-ghost">👁 View in Shopify</button>
+          <button class="btn btn-primary">⚡ Publish Now</button>
+        </div>
+      </div>
+
+      <div class="ai-insight">
+        <div class="insight-icon">💡</div>
+        <div class="insight-text">+10 products added, 6 boosted, 4 suppressed. Ranking improved with stronger clickability signals. <span class="amount">Estimated +$2,400/mo impact.</span></div>
+      </div>
+
+      <!-- Strategy Stack -->
+      <div style="font-size:13px;font-weight:500;margin:4px 0 8px;display:flex;align-items:center;gap:8px;">
+        ✦ Strategy Stack
+        <span style="font-size:11px;color:var(--text-secondary);font-weight:400;">Five stages control every product's position. Configure independently.</span>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-header">
+          <div class="stack-num" style="background:var(--teal-light);color:var(--teal-dark)">1</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:500;">Product Selection</div>
+            <div style="font-size:11px;color:var(--text-secondary)">142 Products · $124.5K Value</div>
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill pill-green">● Inclusion: 4</span>
+            <span class="stack-pill pill-red">✕ Exclusion: 4</span>
+            <span class="stack-pill pill-blue">Net +10</span>
+          </div>
+          <button class="btn btn-primary" style="font-size:11px;margin-left:10px">Edit Rules</button>
+          <button class="btn btn-ghost" style="font-size:11px;margin-left:6px">Details ›</button>
+        </div>
+        <div class="stack-body">
+          <div class="stack-flow">
+            <div><div class="flow-num">500</div><div class="flow-label">Total</div></div>
+            <div class="flow-arrow">→</div>
+            <div><div class="flow-num" style="color:var(--teal)">184</div><div class="flow-label">Included</div></div>
+            <div class="flow-arrow">→</div>
+            <div><div class="flow-num" style="color:var(--navy)">142</div><div class="flow-label">Final</div></div>
+          </div>
+          <div style="background:var(--gold-light);border:0.5px solid #FDE68A;border-radius:var(--r-sm);padding:8px 12px;font-size:11px;display:flex;align-items:center;gap:8px;flex:1;max-width:360px;">
+            💡 Most exclusions due to low inventory cover (&lt;30 days)
+            <button class="link-btn" style="white-space:nowrap">Review excluded →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-header">
+          <div class="stack-num" style="background:var(--purple-light);color:var(--purple)">2</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:500;">Ranking Model</div>
+            <div style="font-size:11px;color:var(--text-secondary)">✦ Merca Recommendation · Δ 15 Changes</div>
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill pill-green">↑ 6 Promoted</span>
+            <span class="stack-pill pill-red">↓ 4 Demoted</span>
+            <span class="stack-pill" style="background:var(--surface-2);color:var(--text-secondary)">5 Unchanged</span>
+          </div>
+          <button class="btn btn-primary" style="font-size:11px;margin-left:10px">⇄ Swap Model</button>
+          <button class="btn btn-ghost" style="font-size:11px;margin-left:6px">Details ›</button>
+        </div>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-header">
+          <div class="stack-num" style="background:var(--gold-light);color:#92600A">3</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:500;">Boost & Suppress</div>
+            <div style="font-size:11px;color:var(--text-secondary)">✦ Seasonal Boost (Winter 2026) · Δ 5 Rules</div>
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill pill-green">↑ 3 Boosts</span>
+            <span class="stack-pill pill-red">↓ 2 Suppress</span>
+          </div>
+          <button class="btn btn-primary" style="font-size:11px;margin-left:10px">Edit Rules</button>
+          <button class="btn btn-ghost" style="font-size:11px;margin-left:6px" onclick="switchPage('workbench-main',document.querySelector('[onclick*=workbench-main]'))">Open Workbench ›</button>
+        </div>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-header">
+          <div class="stack-num" style="background:var(--teal-light);color:var(--teal-dark)">4</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:500;">Display & Diversity</div>
+            <div style="font-size:11px;color:var(--text-secondary)">⊞ Category Diversity Mix · Δ 2 Rules</div>
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill pill-blue">Separation 3</span>
+            <span class="stack-pill" style="background:var(--surface-2);color:var(--text-secondary)">Balanced</span>
+          </div>
+          <button class="btn btn-primary" style="font-size:11px;margin-left:10px">Edit Rules</button>
+          <button class="btn btn-ghost" style="font-size:11px;margin-left:6px">Details ›</button>
+        </div>
+      </div>
+
+      <div class="stack-item">
+        <div class="stack-header">
+          <div class="stack-num" style="background:var(--red-light);color:#991B1B">5</div>
+          <div style="flex:1">
+            <div style="font-size:13px;font-weight:500;">Manual Pinning</div>
+            <div style="font-size:11px;color:var(--text-secondary)">5 Pinned · 0 Bulk uploads</div>
+          </div>
+          <div class="stack-pills">
+            <span class="stack-pill" style="background:var(--surface-2);color:var(--text-secondary)">0 Unsaved</span>
+          </div>
+          <button class="btn btn-primary" style="font-size:11px;margin-left:10px">Edit Pins</button>
+          <button class="btn btn-ghost" style="font-size:11px;margin-left:6px">Details ›</button>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r-md)">
+        <div style="display:flex;align-items:center;gap:8px;font-size:12px;">
+          <span class="status-pill status-sync">● In sync</span>
+          <span style="color:var(--text-secondary)">Last run 2h ago</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost" onclick="switchPage('before-after',document.querySelector('[onclick*=before-after]'))">👁 Preview Impact</button>
+          <button class="btn btn-primary">⚡ Publish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== PAGE: WORKBENCH ====== -->
+    <div id="page-workbench-main" class="section-hidden">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Workbench — Winter Essentials</div>
+          <div class="page-sub">Rule engine · Logic inspector · Impact preview</div>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost" onclick="switchPage('before-after',document.querySelector('[onclick*=before-after]'))">👁 Preview Sort</button>
+          <button class="btn btn-primary">⚡ Apply Changes</button>
+        </div>
+      </div>
+
+      <div class="workbench-layout">
+        <!-- LEFT: Rule Builder -->
+        <div class="panel">
+          <div class="panel-header">
+            <div><div class="panel-title">Active Rules</div><div class="panel-sub">Boost & Suppress strategy</div></div>
+            <button class="btn btn-primary" style="font-size:10px;padding:4px 8px">+ Add</button>
+          </div>
+          <div class="tabs">
+            <button class="tab active">Growth</button>
+            <button class="tab">Profitability</button>
+            <button class="tab">Liquidity</button>
+            <button class="tab">Tags</button>
+          </div>
+          <div class="rule-item">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div class="rule-name">Bestsellers</div>
+              <span class="tag-pill tag-boost">↑ Boost</span>
+            </div>
+            <div class="rule-meta">Highest sales velocity · Weight 1.0×</div>
+            <div class="weight-bar"><div class="weight-fill" style="width:100%"></div></div>
+          </div>
+          <div class="rule-item">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div class="rule-name">Rising Stars</div>
+              <span class="tag-pill tag-boost">↑ Boost</span>
+            </div>
+            <div class="rule-meta">Trending growth momentum · Weight 0.6×</div>
+            <div class="weight-bar"><div class="weight-fill" style="width:60%"></div></div>
+          </div>
+          <div class="rule-item" style="border-left:3px solid var(--teal);margin-left:-0.5px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div class="rule-name">Inventory Depth</div>
+              <span class="tag-pill tag-boost">↑ Boost</span>
+            </div>
+            <div class="rule-meta">Full size run · Weight 0.8× <span style="color:var(--teal);font-size:10px">(selected)</span></div>
+            <div class="weight-bar"><div class="weight-fill" style="width:80%"></div></div>
+          </div>
+          <div class="rule-item">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div class="rule-name">Inventory Cover &lt;1wk</div>
+              <span class="tag-pill tag-suppress">↓ Suppress</span>
+            </div>
+            <div class="rule-meta">Low stock risk · -6 positions</div>
+            <div class="weight-bar"><div class="weight-fill" style="width:100%;background:var(--red)"></div></div>
+          </div>
+          <div class="rule-item">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <div class="rule-name">Tag: Summer/Swimwear</div>
+              <span class="tag-pill tag-suppress">↓ Suppress</span>
+            </div>
+            <div class="rule-meta">Off-season items · -5 positions</div>
+            <div class="weight-bar"><div class="weight-fill" style="width:100%;background:var(--red)"></div></div>
+          </div>
+          <div style="padding:12px 14px;border-top:0.5px solid var(--border)">
+            <div style="font-size:10px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-secondary);margin-bottom:8px;">✦ Merca Smart Tags</div>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              <span class="tag-pill tag-ai">Hooks</span>
+              <span class="tag-pill tag-ai">Side Kicks</span>
+              <span class="tag-pill tag-ai">Last Chances</span>
+              <span class="tag-pill tag-ai">Premium Picks</span>
+              <span class="tag-pill" style="background:var(--surface-2);color:var(--text-secondary)">+ 4 more</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER: Product List -->
+        <div class="panel">
+          <div class="panel-header">
+            <div><div class="panel-title">Product Ranking</div><div class="panel-sub">142 products · sorted by Merca score</div></div>
+            <button class="filter-btn">Show moved only</button>
+          </div>
+          <div style="max-height:380px;overflow-y:auto;">
+            <div class="product-row">
+              <div class="rank-num">#1</div>
+              <div class="rank-change rank-up">↑ +2</div>
+              <div class="prod-thumb">🧥</div>
+              <div class="prod-name">Co-ord Lounge Set</div>
+              <div class="prod-price">$125</div>
+              <div><span class="tag-pill tag-boost" style="font-size:10px">Boosted</span></div>
+            </div>
+            <div class="product-row">
+              <div class="rank-num">#2</div>
+              <div class="rank-change rank-same">0</div>
+              <div class="prod-thumb">👗</div>
+              <div class="prod-name">Cotton Kurta Set</div>
+              <div class="prod-price">$65</div>
+              <div><span class="tag-pill tag-boost" style="font-size:10px">Boosted</span></div>
+            </div>
+            <div class="product-row">
+              <div class="rank-num">#3</div>
+              <div class="rank-change rank-up">↑ +2</div>
+              <div class="prod-thumb">👔</div>
+              <div class="prod-name">Designer Kurta</div>
+              <div class="prod-price">$79.99</div>
+              <div><span class="tag-pill tag-boost" style="font-size:10px">Boosted</span></div>
+            </div>
+            <div class="product-row">
+              <div class="rank-num">#4</div>
+              <div class="rank-change rank-up">↑ +4</div>
+              <div class="prod-thumb">🧣</div>
+              <div class="prod-name">Merino Wool Sweater</div>
+              <div class="prod-price">$89</div>
+              <div></div>
+            </div>
+            <div class="product-row">
+              <div class="rank-num">#5</div>
+              <div class="rank-change rank-down">↓ -4</div>
+              <div class="prod-thumb">👘</div>
+              <div class="prod-name">Floral Summer Dress</div>
+              <div class="prod-price">$89.99</div>
+              <div><span class="tag-pill tag-suppress" style="font-size:10px">Suppressed</span></div>
+            </div>
+            <div class="product-row">
+              <div class="rank-num">#6</div>
+              <div class="rank-change rank-down">↓ -2</div>
+              <div class="prod-thumb">👙</div>
+              <div class="prod-name">Silk Maxi Dress</div>
+              <div class="prod-price">$149.99</div>
+              <div><span class="tag-pill tag-suppress" style="font-size:10px">Suppressed</span></div>
+            </div>
+            <div class="product-row" style="border-bottom:none">
+              <div class="rank-num" style="color:var(--text-secondary)">#7+</div>
+              <div class="rank-change rank-same" style="color:var(--text-secondary)">…</div>
+              <div class="prod-thumb" style="opacity:0.3">…</div>
+              <div class="prod-name" style="color:var(--text-secondary)">136 more products</div>
+              <div class="prod-price"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Logic + Impact -->
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="panel" style="flex:0 0 auto;">
+            <div class="panel-header">
+              <div><div class="panel-title">ⓘ Logic Inspector</div><div class="panel-sub">Selected rule: Inventory Depth</div></div>
+            </div>
+            <div class="logic-flow">
+              <div class="logic-block" style="background:var(--navy);border-color:rgba(255,255,255,0.1);">
+                <div style="font-size:11px;font-weight:500;color:#fff;margin-bottom:4px;">⚡ Inventory Depth — Boost</div>
+                <div style="font-size:10px;color:rgba(255,255,255,0.5);">Boosts products with full size coverage</div>
+              </div>
+              <div class="logic-block logic-result-bad">
+                <div class="logic-condition">
+                  <span style="color:var(--red);font-size:10px">✕</span>
+                  <span>Classic Tee</span>
+                  <span class="logic-arrow">→ size avail.</span>
+                  <span class="logic-op">40%</span>
+                  <span class="logic-val">= Broken run</span>
+                </div>
+              </div>
+              <div class="logic-block logic-result-good">
+                <div class="logic-condition">
+                  <span style="color:var(--green);font-size:10px">✓</span>
+                  <span>Merino Wool</span>
+                  <span class="logic-arrow">→ size avail.</span>
+                  <span class="logic-op">100%</span>
+                  <span class="logic-val">= Full size run</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" style="flex:1;">
+            <div class="panel-header">
+              <div><div class="panel-title">✦ Impact Preview</div><div class="panel-sub">24 products will move</div></div>
+            </div>
+            <div class="impact-section">
+              <div style="display:flex;gap:6px;margin-bottom:12px;">
+                <div style="width:24px;height:24px;border-radius:50%;background:var(--teal-light);border:1.5px solid var(--teal)"></div>
+                <div style="width:24px;height:24px;border-radius:50%;background:var(--teal-light);border:1.5px solid var(--teal)"></div>
+                <div style="width:24px;height:24px;border-radius:50%;background:var(--teal-light);border:1.5px solid var(--teal)"></div>
+                <div style="font-size:11px;color:var(--text-secondary);display:flex;align-items:center;gap:4px;">+20 more products moving</div>
+              </div>
+              <div class="impact-stat">
+                <div class="impact-label">Avg position shift</div>
+                <div class="impact-val">±4</div>
+              </div>
+              <div class="impact-stat">
+                <div class="impact-label">Variety score</div>
+                <div class="impact-val pos">+18%</div>
+              </div>
+              <div class="impact-stat">
+                <div class="impact-label">Clustering reduction</div>
+                <div class="impact-val pos">-62%</div>
+              </div>
+              <div class="impact-stat">
+                <div class="impact-label">Est. monthly lift</div>
+                <div class="impact-val pos">+$1,240/mo</div>
+              </div>
+              <div style="margin-top:12px;">
+                <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+                  <span style="color:var(--text-secondary)">Confidence</span>
+                  <span style="font-weight:500;color:var(--teal)">91%</span>
+                </div>
+                <div class="confidence-bar"><div class="conf-fill"></div></div>
+              </div>
+              <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:12px;" onclick="switchPage('before-after',document.querySelector('[onclick*=before-after]'))">Preview Before / After →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== PAGE: BEFORE/AFTER ====== -->
+    <div id="page-before-after" class="section-hidden">
+      <div style="background:var(--navy);border-radius:var(--r-lg);padding:20px 24px;margin-bottom:10px;">
+        <div style="font-size:11px;font-weight:500;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:6px;">✦ AI Preview · Winter Essentials</div>
+        <div style="font-size:20px;font-weight:500;color:#fff;">You're about to increase revenue by <span style="color:var(--teal)">+$2,400/month</span></div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.5);margin-top:4px;">Fully reversible. Merca auto-reverts if performance drops.</div>
+      </div>
+
+      <div class="ba-grid">
+        <div class="ba-side">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div>
+              <div class="ba-label">Before</div>
+              <div style="font-size:14px;font-weight:500;">Native Shopify sort</div>
+            </div>
+            <span style="background:var(--red-light);color:#991B1B;font-size:11px;font-weight:500;padding:3px 8px;border-radius:6px;">3 issues</span>
+          </div>
+          <div class="ba-product">
+            <div class="ba-rank">#1</div>
+            <div style="font-size:18px">👔</div>
+            <div style="flex:1"><div style="font-size:12px;font-weight:500;">Classic Tee</div><div style="font-size:11px;color:var(--text-secondary)">$24</div><div class="ba-issue">⚠ Broken size run</div></div>
+          </div>
+          <div class="ba-product">
+            <div class="ba-rank">#2</div>
+            <div style="font-size:18px">👟</div>
+            <div style="flex:1"><div style="font-size:12px;font-weight:500;">Runner Lite</div><div style="font-size:11px;color:var(--text-secondary)">$89</div><div class="ba-issue">⚠ Out of stock (3)</div></div>
+          </div>
+          <div class="ba-product">
+            <div class="ba-rank">#3</div>
+            <div style="font-size:18px">🧢</div>
+            <div style="flex:1"><div style="font-size:12px;font-weight:500;">Canvas Cap</div><div style="font-size:11px;color:var(--text-secondary)">$19</div><div class="ba-issue">⚠ Low margin</div></div>
+          </div>
+          <div class="ba-product">
+            <div class="ba-rank">#4</div>
+            <div style="font-size:18px">🧦</div>
+            <div style="flex:1"><div style="font-size:12px;font-weight:500;">Cozy Socks</div><div style="font-size:11px;color:var(--text-secondary)">$12</div><div class="ba-issue">⚠ Broken size run</div></div>
+          </div>
+        </div>
+        <div class="ba-side" style="border-color:rgba(11,191,168,0.3);background:var(--teal-light);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <div>
+              <div class="ba-label" style="color:var(--teal)">After</div>
+              <div style="font-size:14px;font-weight:500;">Merca Optimized</div>
+            </div>
+            <span style="background:var(--teal-light);color:var(--teal-dark);border:0.5px solid rgba(11,191,168,0.4);font-size:11px;font-weight:500;padding:3px 8px;border-radius:6px;">✓ Optimized</span>
+          </div>
+          <div class="ba-product" style="border-color:rgba(11,191,168,0.2);">
+            <div class="ba-rank">#1</div>
+            <div style="font-size:18px">🧥</div>
+            <div style="flex:1"><div style="font-size:12px;font-weight:500;">Puffer Jacket</div><div style="font-size:11px;color:var(--text-secondary)">$189</div><div class="ba-good">✓ High margin</div></div>
+          </div>
+          <div class="ba-product" style="border-color:rgba(11,191,168,0.2);">
+            <div class="ba-rank">#2</div>
+            <div style="font-size:18px">👖</div>
+            <div style="flex:1"><div style="font-size:12px;font-weight:500;">Merino Pant</div><div style="font-size:11px;color:var(--text-secondary)">$129</div><div class="ba-good">✓ Full size run</div></div>
+          </div>
+          <div class="ba-product" style="border-color:rgba(11,191,168,0.2);">
+            <div class="ba-rank">#3</div>
+            <div style="font-size:18px">👢</div>
+            <div style="flex:1"><div style="font-size:12px;font-weight:500;">Winter Boot</div><div style="font-size:11px;color:var(--text-secondary)">$219</div><div class="ba-good">✓ Full size run</div></div>
+          </div>
+          <div class="ba-product" style="border-color:rgba(11,191,168,0.2);">
+            <div class="ba-rank">#4</div>
+            <div style="font-size:18px">🧤</div>
+            <div style="flex:1"><div style="font-size:12px;font-weight:500;">Wool Gloves</div><div style="font-size:11px;color:var(--text-secondary)">$49</div><div class="ba-good">✓ Top seller</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;">
+        <div class="metric-card">
+          <div class="metric-label" style="color:var(--teal)">What Changed</div>
+          <div style="font-size:11px;color:var(--text-secondary);line-height:1.6">
+            ✓ Winter coats → positions 1-4<br>
+            ✓ Out-of-stock SKUs de-boosted<br>
+            ✓ Best sellers pinned to hero row
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Why This Works</div>
+          <div style="font-size:11px;color:var(--text-secondary);line-height:1.6">
+            Based on 2,340 similar stores<br>
+            Proj. CVR lift: +9–14%<br>
+            Proj. bounce drop: -4 to -6%
+          </div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Confidence Score</div>
+          <div class="metric-value" style="color:var(--teal)">91%</div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:4px;">Sales velocity · inventory · margin</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Risk Control</div>
+          <div style="font-size:11px;color:var(--text-secondary);line-height:1.6;margin-top:4px">
+            ✓ Fully reversible in one click<br>
+            ✓ Auto-reverts if perf. drops<br>
+            ✓ Results visible in 7 days
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r-md);">
+        <div style="font-size:13px;">Estimated lift: <strong style="color:var(--teal)">+$1,240/mo</strong> · 7 blockers resolved on apply</div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-ghost">Not now</button>
+          <button class="btn btn-primary" style="font-size:13px;padding:9px 20px;">⚡ Apply Merca Sort Now →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== PAGE: SCHEDULER ====== -->
+    <div id="page-scheduler" class="section-hidden">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Strategy Scheduler</div>
+          <div class="page-sub">Calendar-based rule execution · Campaign logic for sales and events.</div>
+        </div>
+        <button class="btn btn-primary">+ New Campaign</button>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:10px;">
+        <div class="table-wrap">
+          <div class="panel-header">
+            <div class="panel-title">Upcoming Campaigns</div>
+            <div style="display:flex;gap:6px;">
+              <button class="time-btn active" style="background:var(--teal);color:#fff;border-radius:6px;border:none;">May 2026</button>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="cal-date"><div class="cal-day">08</div><div class="cal-mon">May</div></div>
+            <div style="flex:1">
+              <div class="sch-name">Summer Kickoff Boost</div>
+              <div class="sch-collections" style="font-size:11px">Summer Collection, New Arrivals · 6 rules active</div>
+            </div>
+            <span class="status-pill pill-green" style="font-size:10px">● Scheduled</span>
+            <button class="btn btn-ghost" style="font-size:11px">Edit</button>
+          </div>
+          <div class="schedule-item">
+            <div class="cal-date"><div class="cal-day">15</div><div class="cal-mon">May</div></div>
+            <div style="flex:1">
+              <div class="sch-name">Mid-Season Clearance Push</div>
+              <div class="sch-collections" style="font-size:11px">Clearance, Accessories · Suppress off-season</div>
+            </div>
+            <span class="status-pill status-unopt" style="font-size:10px">● Draft</span>
+            <button class="btn btn-ghost" style="font-size:11px">Edit</button>
+          </div>
+          <div class="schedule-item">
+            <div class="cal-date"><div class="cal-day">22</div><div class="cal-mon">May</div></div>
+            <div style="flex:1">
+              <div class="sch-name">Flash Weekend Sale</div>
+              <div class="sch-collections" style="font-size:11px">Best Sellers, Winter Essentials · 48h duration</div>
+            </div>
+            <span class="status-pill pill-green" style="font-size:10px">● Scheduled</span>
+            <button class="btn btn-ghost" style="font-size:11px">Edit</button>
+          </div>
+          <div class="schedule-item" style="border-bottom:none">
+            <div class="cal-date" style="background:var(--navy-light)"><div class="cal-day" style="color:#fff">31</div><div class="cal-mon" style="color:rgba(255,255,255,0.5)">May</div></div>
+            <div style="flex:1">
+              <div class="sch-name">Winter Essentials Wind-Down</div>
+              <div class="sch-collections" style="font-size:11px">Winter Essentials · Auto-suppress winter items</div>
+            </div>
+            <span class="status-pill" style="background:var(--purple-light);color:var(--purple);font-size:10px">● AI Suggested</span>
+            <button class="btn btn-primary" style="font-size:11px">Accept</button>
+          </div>
+        </div>
+
+        <!-- Right side: quick stats + campaign builder -->
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="metric-card">
+            <div class="metric-label">Active Campaigns</div>
+            <div class="metric-value">2</div>
+            <div class="metric-sub">1 scheduled, 1 AI-suggested</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-label">Projected May Lift</div>
+            <div class="metric-value" style="color:var(--teal)">+$4,200</div>
+            <div class="metric-delta delta-up">↑ Based on historical campaign data</div>
+          </div>
+          <div class="panel" style="flex:1;">
+            <div class="panel-header">
+              <div class="panel-title">✦ AI Campaign Suggestion</div>
+            </div>
+            <div style="padding:14px;">
+              <div style="font-size:12px;color:var(--text-secondary);margin-bottom:12px;">Based on last year's performance, Merca suggests:</div>
+              <div class="ai-insight" style="flex-direction:column;gap:6px;align-items:flex-start;">
+                <div style="font-size:12px;font-weight:500;">Winter Essentials Wind-Down</div>
+                <div style="font-size:11px;color:var(--text-secondary)">Suppress winter items May 31 · Boost summer arrivals across 3 collections</div>
+                <div style="font-size:12px;color:var(--teal);font-weight:500">Projected +$890/mo</div>
+              </div>
+              <div style="display:flex;gap:6px;margin-top:10px;">
+                <button class="btn btn-primary" style="flex:1;justify-content:center">Accept</button>
+                <button class="btn btn-ghost" style="flex:1;justify-content:center">Customize</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== PAGE: ANALYTICS (placeholder) ====== -->
+    <div id="page-analytics" class="section-hidden" style="display:none">
+    </div>
+
+  </div>
+</div>
+
+<script>
+function switchPage(page, btn) {
+  document.querySelectorAll('[id^="page-"]').forEach(el => {
+    el.className = 'section-hidden';
+    el.style.display = '';
+  });
+  const target = document.getElementById('page-' + page);
+  if (target) {
+    target.className = 'active-section';
+  }
+  document.querySelectorAll('.page-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+}
+
+function switchNav(section, btn) {
+  document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (section === 'workbench') {
+    switchPage('workbench-main', document.querySelector('[onclick*=workbench-main]'));
+  } else if (section === 'schedule') {
+    switchPage('scheduler', document.querySelector('[onclick*=scheduler]'));
+  } else if (section === 'collections') {
+    switchPage('dashboard', document.querySelector('[onclick*=dashboard]'));
+  }
+}
+</script>
